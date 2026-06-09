@@ -39,7 +39,7 @@ features: { map, camera, firebase, websocket, crypto, markdown, offlineSync }  /
 - **Layout** → set `appConfig.layout`. Both layouts share `config/navigation.ts`.
 - **Theming** → edit `src/theme/tokens.css`. Add a palette = 1 CSS block + 1 entry in `theme/palettes.ts`.
   - `mode` (light/dark) = `.dark` class via next-themes. `palette` = `data-palette` attr (no FOUC; set from cookie in the root layout).
-- **Responsive density** → root `font-size` scale in `src/styles/globals.css` (`@layer base`). Everything is in `rem`, so it rescales together. Fluid tokens: `text-fluid-lg`, `p-(--space-fluid-md)`.
+- **Responsive** → 3 layers (auto rem scaling · explicit breakpoints · fluid `clamp()`). Full guide: [`docs/responsive.md`](docs/responsive.md). Density knob = root `font-size` scale in `src/styles/globals.css` (`@layer base`).
 - **Add a language** → (1) add the code to `locales` in `i18n/config.ts`; (2) copy `vi.json` → `<code>.json`, translate values, keep keys; (3) register the loader in `get-dictionary.ts`. Missing keys break the build (`IDictionary = typeof vi`).
 - **Auth/token** → access token in memory (`lib/auth-token.ts`), refresh in an httpOnly cookie via `app/api/auth/session/route.ts`, `auth=true` cookie for edge guards. The default auth provider is a **mock** — wire your API in `providers/auth-provider/auth-provider.client.ts`.
 - **Modules** → enable in `appConfig.features`, install the optional dep (see each `modules/<m>/README.md`), and the `examples/<m>` route + nav item appear.
