@@ -1,5 +1,5 @@
 {
-  "name": "base-app",
+  "name": "refine-nextjs-base",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -10,30 +10,83 @@
     "build": "refine build",
     "start": "refine start",
     "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "e2e": "start-server-and-test dev http://localhost:3000 cypress:run",
     "refine": "refine"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
     "@refinedev/cli": "^2.16.48",
     "@refinedev/core": "^5.0.8",
     "@refinedev/devtools": "^2.0.1",
-    "@refinedev/nextjs-router": "^7.0.0",
     "@refinedev/kbar": "^2.0.0",
+    "@refinedev/nextjs-router": "^7.0.0",
+    "@refinedev/simple-rest": "^6.0.0",
+    "axios": "^1.17.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.21",
+    "js-cookie": "^3.0.8",
+    "jwt-decode": "^4.0.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.17.0",
     "next": "^15.2.4",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "@refinedev/simple-rest": "^6.0.0"
+    "react-hook-form": "^7.78.0",
+    "react-leaflet": "^5.0.0",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/js-cookie": "^3.0.6",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^20",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "@types/node": "^20",
-    "typescript": "^5.8.3",
     "cross-env": "^7.0.3",
+    "cypress": "^14.5.4",
     "eslint": "^8",
     "eslint-config-next": "^15.0.3",
-    "@tailwindcss/postcss": "^4",
+    "postcss": "^8",
+    "start-server-and-test": "^2.1.5",
     "tailwindcss": "^4",
-    "postcss": "^8"
+    "typescript": "^5.8.3"
+  },
+  "peerDependenciesMeta": {
+    "@refinedev/antd": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "antd": {
+      "optional": true
+    },
+    "dexie": {
+      "optional": true
+    },
+    "firebase": {
+      "optional": true
+    },
+    "socket.io-client": {
+      "optional": true
+    }
   },
   "refine": {
     "projectId": "tEOmhR-vQSOnG-TG6Ia2"

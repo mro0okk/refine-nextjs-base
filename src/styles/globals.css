@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "../theme/tokens.css";
+
+/* next-themes toggles `.dark` on <html>; palette is the independent `data-palette` attr. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * §D — Responsive scaling + design-token single source of truth.
+ * Breakpoint tokens are shared by CSS (`md:` variants) and the JS `use-breakpoint` hook.
+ * Media-query rem is always relative to the browser's initial 16px, so these stay stable
+ * even though we rescale the root font-size below.
+ */
+@theme {
+  --breakpoint-sm: 40rem; /* 640px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
+
+  /* Fluid tokens for headings/hero — never mix with the stepped scale on one element. */
+  --text-fluid-lg: clamp(1.1rem, 1rem + 1vw, 1.5rem);
+  --text-fluid-xl: clamp(1.5rem, 1.2rem + 2vw, 2.5rem);
+  --space-fluid-md: clamp(0.75rem, 0.5rem + 1.5vw, 1.5rem);
+}
+
+@layer base {
+  /*
+   * §D — Root font-size scale. Every Tailwind utility (p-4, gap-2, text-sm) is in rem,
+   * so changing html font-size rescales text + spacing together. CUSTOMIZE: tune density here.
+   */
+  html {
+    font-size: 14px;
+  } /* base / mobile */
+  @media (min-width: 48rem) {
+    html {
+      font-size: 15px;
+    }
+  } /* md */
+  @media (min-width: 80rem) {
+    html {
+      font-size: 16px;
+    }
+  } /* xl */
+  @media (min-width: 96rem) {
+    html {
+      font-size: 16px;
+    }
+  } /* 2xl: 1rem = 16px */
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+  }
+}
+/* Note: all color tokens (incl. sidebar-*) + the @theme inline mapping live in theme/tokens.css. */

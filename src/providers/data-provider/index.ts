@@ -2,6 +2,14 @@
 
 import dataProviderSimpleRest from "@refinedev/simple-rest";
 
-const API_URL = "https://api.fake-rest.refine.dev";
+import { env } from "@/env";
+import { axiosInstance } from "@/apis/config/axiosInstance";
 
-export const dataProvider = dataProviderSimpleRest(API_URL);
+/**
+ * Default data provider — simple-rest against NEXT_PUBLIC_API_URL, sharing the axios
+ * instance so auth + x-language headers apply. CUSTOMIZE: swap for your backend provider.
+ */
+export const dataProvider = dataProviderSimpleRest(
+  env.NEXT_PUBLIC_API_URL,
+  axiosInstance,
+);
